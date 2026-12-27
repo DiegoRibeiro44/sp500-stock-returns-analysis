@@ -7,7 +7,7 @@ import kagglehub
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-from scipy.stats import kstest, shapiro
+from scipy.stats import kstest, norm, shapiro
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -57,7 +57,7 @@ def save_returns_distribution(df: pd.DataFrame, ticker: str) -> None:
 
 def build_report(df: pd.DataFrame, ticker: str) -> str:
     shapiro_test = shapiro(df["Return"])
-    ks_test = kstest(df["Return"], "norm", args=(df["Return"].mean(), df["Return"].std()))
+    ks_test = kstest(df["Return"], norm(loc=df["Return"].mean(), scale=df["Return"].std()).cdf)
     negative_return_probability = (df["Return"] < 0).mean()
     return f"""# SP500 Returns Analysis
 
