@@ -88,3 +88,7 @@ Arquivos gerados em `outputs/` (o relatório também é impresso no terminal):
 - `<ticker>_report.md` — resumo dos retornos, testes de normalidade e probabilidade de retorno negativo;
 - `figures/<ticker>_price_volume.png` — preço de fechamento e volume;
 - `figures/<ticker>_returns_distribution.png` — histograma dos retornos diários.
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). Dados, enunciados e outros materiais de terceiros seguem os termos de origem.
